@@ -75,13 +75,10 @@ form.addEventListener("submit", async function (event) {
     return;
   }
 
-  let apiKey = localStorage.getItem("omdbApiKey");
-  if (!apiKey) {
-    apiKey = prompt("Enter your OMDb API key:")?.trim();
-    if (!apiKey) return;
-    localStorage.setItem("omdbApiKey", apiKey);
-  }
+  const apiKey = "38cc421d";
+
   const params = new URLSearchParams({ apikey: apiKey.trim(), s: title, type: "movie" });
+
   const searchNumber = ++latestSearch;
   yearFilter.value = "";
   currentMovies = [];
@@ -94,9 +91,7 @@ form.addEventListener("submit", async function (event) {
     if (searchNumber !== latestSearch) return;
     if (data.Response === "False") {
       statusMessage.textContent = data.Error || "No movies found.";
-      if (/invalid api key/i.test(data.Error)) {
-        localStorage.removeItem("omdbApiKey");
-      }
+  
       return;
     }
     if (!response.ok) throw new Error("OMDb request failed");
@@ -109,3 +104,4 @@ form.addEventListener("submit", async function (event) {
     }
   }
 });
+
